@@ -52,4 +52,7 @@ Un cop tot estava finalitzat, en les diferents parts dels objectes els hi vam po
 # Conclusions i problemes trobats
 
 # Manual d’usuari
+## Aterratge afortunat
 
+
+## Fly dodging
