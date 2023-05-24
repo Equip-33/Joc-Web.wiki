@@ -75,7 +75,7 @@ Un cop tot estava finalitzat, en les diferents parts dels objectes els hi vam po
 | ------- | ------------- | ------------- |
 | Plataforma | Objecte a controlar | ![Plataforma](https://github.com/Equip-33/Joc-Web/blob/091b5696667abb7258f14b2e7ad1a2a4ec6a9b0c/resources/plataforma.png) |
 | Míssil | Objecte a esquivar | ![Míssil](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/bomba.png) |
-
+| Globus | Objecte a recollir | ![Globus](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/Globo.png) |
 
 
 
