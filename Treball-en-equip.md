@@ -70,13 +70,22 @@ Un cop tot estava finalitzat, en les diferents parts dels objectes els hi vam po
 | Clear Data | Neteja la memòria del joc |
 
 ## Aterratge afortunat
+### Informació
 
-| Objecte | Funció | Imatge |
-| ------- | ------------- | ------------- |
-| Plataforma | Objecte a controlar | ![Plataforma](https://github.com/Equip-33/Joc-Web/blob/091b5696667abb7258f14b2e7ad1a2a4ec6a9b0c/resources/plataforma.png) |
-| Míssil | Objecte a esquivar | ![Míssil](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/bomba.png) |
-| Globus | Objecte a recollir | ![Globus](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/Globo.png) |
+| Objecte | Funció | Comportament | Imatge |
+| ------- | ------ | ------------ | ------ |
+| Plataforma | Objecte a controlar | Es mou horitzontalment | ![Plataforma](https://github.com/Equip-33/Joc-Web/blob/091b5696667abb7258f14b2e7ad1a2a4ec6a9b0c/resources/plataforma.png) |
+| Míssil | Objecte a esquivar | Cauen aleatòriament i cada vegada més ràpid. Si xoquen amb la Plataforma es resten **20 punts** | ![Míssil](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/bomba.png) |
+| Globus | Objecte a recollir | Cauen aleatòriament. Si s'agafen amb la Plataforma es sumen **10 punts** | ![Globus](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/Globo.png) |
+| Millora | Objecte a comprar | Quan s'obtenen suficients punts per la seva compra, es pot activar i redueix el nombre de míssils que apareix | ![Millora](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/Millora.png) |
 
-
+### Controls
 
 ## Fly dodging
+### Informació
+
+| Objecte | Funció | Comportament | Imatge |
+| ------- | ------ | ------------ | ------ |
+
+
+### Controls
