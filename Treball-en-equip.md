@@ -48,11 +48,32 @@ Un cop tot estava finalitzat, en les diferents parts dels objectes els hi vam po
 
 
 ## Part programació
+### Aterratge afortunat
+
+
+### Fly dodging
+
+
+### Pantalla pausa
+
 
 # Conclusions i problemes trobats
 
 # Manual d’usuari
+## Menu
+| Botons  | Funcionalitat |
+| ------- | ------------- |
+| Games  | Desplega dos botons per accedir als jocs: Aterratge Afortunat i Fly Dodging  |
+| Score Board  | ######################  |
+| How To Play  | Explicació de com es juga en cada joc  |
+| Clear Data  | Neteja la memoria del joc  |
+
 ## Aterratge afortunat
 
+Objecte a moure: Plataforma
+![Plataforma](https://github.com/Equip-33/Joc-Web/blob/091b5696667abb7258f14b2e7ad1a2a4ec6a9b0c/resources/plataforma.png)
+
+Objecte a esquivar: Míssil
+![Míssil](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/bomba.png)
 
 ## Fly dodging
