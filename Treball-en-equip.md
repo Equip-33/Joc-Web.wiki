@@ -65,7 +65,7 @@ Un cop tot estava finalitzat, en les diferents parts dels objectes els hi vam po
 | Botons | Funcionalitat |
 | ------ | ------------- |
 | Games | Desplega dos botons per accedir als jocs: Aterratge Afortunat i Fly Dodging |
-| Score Board | ###################### |
+| Score Board | Es mostra la taula de puntuació per cada joc |
 | How To Play | Explicació de com es juga en cada joc |
 | Clear Data | Neteja la memòria del joc |
 
@@ -80,12 +80,26 @@ Un cop tot estava finalitzat, en les diferents parts dels objectes els hi vam po
 | Millora | Objecte a comprar | Quan s'obtenen suficients punts per la seva compra, es pot activar i redueix el nombre de míssils que apareix | ![Millora](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/Millora.png) |
 
 ### Controls
+**MOUSE:** En moure el ratolí horitzontalment es mou la plataforma
+
+**B:** Si tens els punts necessaris, es compra la millora
+
+**ESC:** S'obre la pantalla de pausa
 
 ## Fly dodging
 ### Informació
 
 | Objecte | Funció | Comportament | Imatge |
 | ------- | ------ | ------------ | ------ |
+| Globus | Objecte a controlar| Cauen aleatòriament. Si s'agafen amb la Plataforma es sumen **10 punts** | ![Globus](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/globo.png) |
+| Míssil | Objecte a esquivar | Cauen aleatòriament i cada vegada més ràpid. Si xoquen amb la Plataforma es resten **20 punts** | ![Míssil](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/bomba.png) |
+| Fitxer | Objecte a recollir | Apareixen aleatòriament per la dreta. Si s'agafen amb el Globus es sumen **50 punts** | ![Arxiu](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/arxiu.png) |
+| Millora | Objecte a comprar | Quan s'obtenen suficients punts per la seva compra, es pot activar i redueix el nombre de míssils que apareix | ![Millora](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/millora.png) |
 
 
 ### Controls
+**SPACE:** Puja verticalment la plataforma
+
+**B:** Si tens els punts necessaris, es compra la millora
+
+**ESC:** S'obre la pantalla de pausa
