@@ -7,6 +7,20 @@ El grup està compost per la Laia Cayuela Nadal (u1979260), en Raúl Jiménez Ay
 * **Fly dodging:** el minijoc tracta de moure el globus amunt i avall, per evitar míssils que venen des de la dreta de la pantalla, alhora que s'han d'aconseguir els màxims de fitxers possibles. Amb el pas del temps els míssils i els fitxers apareixen més ràpidament, i els míssils augmentaran la seva velocitat inicial. El joc té una economia on cada fitxer que s'aconsegueix dona certs diners que després es pot invertir en una millora que redueix la freqüència dels míssils. Cada vegada que impacta un míssil en el globus el jugador perdrà diners amb la conseqüència que tindrà menys possibilitats de comprar la millora i no poder obtenir tant de punts.
 
 # Descripció de les parts més rellevants de la implementació
+## Part artísitca
+### Logo
+Per la creació del logo, primer vam fer un cercle principal i després per donar-li volum es van fer path ovalats de diferents tonalitats i se li va aplicar un filtre:
+
+	<filter id="borde-difuminat-gran">
+		<feGaussianBlur in="SourceGraphic" stdDeviation="3" />
+	</filter>
+
+Després per fer la iluminació hem seguit el mateix procediment, però amb un `stdDeviation` més petit.
+
+### Assets
+
+
+## Part programació
 
 # Conclusions i problemes trobats
 
