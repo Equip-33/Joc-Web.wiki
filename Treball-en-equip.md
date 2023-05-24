@@ -66,7 +66,7 @@ Un cop tot estava finalitzat, en les diferents parts dels objectes els hi vam po
 | Games  | Desplega dos botons per accedir als jocs: Aterratge Afortunat i Fly Dodging  |
 | Score Board  | ######################  |
 | How To Play  | Explicació de com es juga en cada joc  |
-| Clear Data  | Neteja la memoria del joc  |
+| Clear Data  | Neteja la memòria del joc  |
 
 ## Aterratge afortunat
 
