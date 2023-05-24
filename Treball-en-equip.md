@@ -91,10 +91,11 @@ Un cop tot estava finalitzat, en les diferents parts dels objectes els hi vam po
 
 | Objecte | Funció | Comportament | Imatge |
 | ------- | ------ | ------------ | ------ |
-| Globus | Objecte a controlar| Cauen aleatòriament. Si s'agafen amb la Plataforma es sumen **10 punts** | ![Globus](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/globo.png) |
-| Míssil | Objecte a esquivar | Cauen aleatòriament i cada vegada més ràpid. Si xoquen amb la Plataforma es resten **20 punts** | ![Míssil](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/bomba.png) |
-| Fitxer | Objecte a recollir | Apareixen aleatòriament per la dreta. Si s'agafen amb el Globus es sumen **50 punts** | ![Arxiu](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/arxiu.png) |
-| Millora | Objecte a comprar | Quan s'obtenen suficients punts per la seva compra, es pot activar i redueix el nombre de míssils que apareix | ![Millora](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/millora.png) |
+| Globus | Objecte a controlar| Es mou verticalment | ![Globus](https://github.com/Equip-33/Joc-Web/blob/37b17d4aed92c084ae521408f51677796f04853d/resources/globo.png) |
+| Míssil | Objecte a esquivar | Apareixen aleatòriament per la dreta i cada vegada més ràpid. Si xoquen amb el Globus es resten **20 punts** | ![Míssil](https://github.com/Equip-33/Joc-Web/blob/d75854f222b82ecaebcc0524c0c274f0aa39c4f1/resources/bomba.png) |
+| Fitxer | Objecte a recollir | Apareixen aleatòriament per la dreta. Si s'agafen amb el Globus es sumen **50 punts** | ![Arxiu](https://github.com/Equip-33/Joc-Web/blob/37b17d4aed92c084ae521408f51677796f04853d/resources/arxiu.png) |
+| Núvol | Objecte a esquivar | Apareixen aleatòriament per la dreta. Si el globus es posa en contacte, perds visibilitat | ![Millora](https://github.com/Equip-33/Joc-Web/blob/37b17d4aed92c084ae521408f51677796f04853d/resources/nuvol.png) |
+| Millora | Objecte a comprar | Quan s'obtenen suficients punts per la seva compra, es pot activar i redueix el nombre de míssils que apareix | ![Millora](https://github.com/Equip-33/Joc-Web/blob/37b17d4aed92c084ae521408f51677796f04853d/resources/millora.png) |
 
 
 ### Controls
