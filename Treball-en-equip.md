@@ -9,13 +9,40 @@ El grup està compost per la Laia Cayuela Nadal (u1979260), en Raúl Jiménez Ay
 # Descripció de les parts més rellevants de la implementació
 ## Part artísitca
 ### Logo
-Per la creació del logo, primer vam fer un cercle principal i després per donar-li volum es van fer path ovalats de diferents tonalitats i se li va aplicar un filtre:
+La creació del logo està feta programant amb **SVG**. Primer vam fer el globus que es tracta d'un cercle principal i després per donar-li volum es van fer paths ovalats de diferents tonalitats i se li va aplicar un filtre Gaussià:
 
 	<filter id="borde-difuminat-gran">
 		<feGaussianBlur in="SourceGraphic" stdDeviation="3" />
 	</filter>
 
-Després per fer la iluminació hem seguit el mateix procediment, però amb un `stdDeviation` més petit.
+Després per fer la il·luminació hem seguit el mateix procediment, però amb un `stdDeviation` més petit.
+Per la plataforma es van fer polígons i es va jugar amb les formes i els colors per poder-hi donar profunditat i volum.
+El fitxer està compost per diferents paths per donar-hi la forma i les línies de text.
+Finalment, els texts dels noms dels minijocs estan fets amb un textPath per donar-los-hi la curvatura del cercle principal del logo.
+
+Un cop tot estava finalitzat, en les diferents parts dels objectes els hi vam posar la mateixa classe per ajuntar-los i poder fer les animacions per cada un d'ells. En el **CSS** vam crear `@keyframes` per cada objecte i a dintre determinaven quina seria l'animació. Un cop totes les animacions estaven fetes vam posar que quan es passés per sobre el logo s'activessin les animacions anteriors en bucle fins que es deixi estar a sobre.
+
+	@keyframes animacioPlataforma {
+		0% {
+			transform: translateX(0);
+		}
+		25% {
+			transform: translateX(5px);
+		}
+		50% {
+			transform: translateX(0px);
+		}
+		75% {
+			transform: translateX(-4.5px);
+		}
+		100% {
+			transform: translateX(0px);
+		}
+	}
+
+	svg:hover .plataforma{
+		animation: animacioPlataforma 2.5s infinite linear;
+	}
 
 ### Assets
 
