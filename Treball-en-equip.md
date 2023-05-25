@@ -116,7 +116,7 @@ Finalment, creem les col·lisions i el botó per si en comptes de comprar la mil
 
 Dins la funció update l'únic que fem és comprovar que els objectes no estan fora de pantalla i si estan fora de pantalla els esborrem, també aquest mètode controla el temps que queda per acabar la partida.
 
-Funcions creades pròpies en tenim 11, **compraMillora**, que el que fa és augmentar el temps de delayB, apuja el preu de millora i resta a la puntuació els punts corresponents. **CreateBombas**, instància una bomba en la part superior de la pantalla i en una posició aleatòria en l'eix de les x. **CreateGlobus**, instància un globus en la part superior de la pantalla i en una posició aleatòria en l'eix de les x. **UpdatePuntuacionText **modifica el text de puntuació i **updatePreuText **modifica el text del preu de millora. **HandleCollisionG **i **HandleCollisionB**, controlen la col·lisió de la plataforma amb l'objecte en concret (globus o míssil) i actua en conseqüència eliminant l'objecte col·lidit i apujant o restant punts. **MovePlataforma** modifica la posició de la plataforma. **ShowMiniScreen** crea una nova escena, en concret crea la pantalla de pausa:
+Funcions creades pròpies en tenim 11, **compraMillora**, que el que fa és augmentar el temps de delayB, apuja el preu de millora i resta a la puntuació els punts corresponents. **CreateBombas** , instància una bomba en la part superior de la pantalla i en una posició aleatòria en l'eix de les x. **CreateGlobus** , instància un globus en la part superior de la pantalla i en una posició aleatòria en l'eix de les x. **UpdatePuntuacionText** modifica el text de puntuació i **updatePreuText** modifica el text del preu de millora. **HandleCollisionG** i **HandleCollisionB** , controlen la col·lisió de la plataforma amb l'objecte en concret (globus o míssil) i actua en conseqüència eliminant l'objecte col·lidit i apujant o restant punts. **MovePlataforma** modifica la posició de la plataforma. **ShowMiniScreen** crea una nova escena, en concret crea la pantalla de pausa:
 
         showMiniScreen() {
         // Crea una nueva escena para la minipantalla
@@ -128,6 +128,8 @@ Funcions creades pròpies en tenim 11, **compraMillora**, que el que fa és augm
                 this.input.enabled = false;
                 }
         }
+
+**DestroyGameObjects** , elimina tots els objectes que tenim per pantalla, en aquest cas només elimina els globus i els míssils. **ShowGameOverScreen** , elimina tot el que tenim per pantalla i mostra informació del joc que s'acaba de jugar, una vegada se surt polsant al botó exit, es guarda la informació de la partida en la taula de puntuacions.
 
 ### Fly dodging
 
@@ -142,17 +144,118 @@ A continuació es configuren les diferents tecles que fem servir:
 
     	this.input.keyboard.on('keydown-B', this.compraMillora, this);
 
-Ja que el joc es juga fent servir l'espai per moure el globus, vam tindre que desactivar el scroll de la pantalla en pressionar la tecla espai de la següent forma:
 
-    window.addEventListener("keydown", function (e) {
-		if (e.code === "Space" && e.target === document.body) {
-			e.preventDefault();
-		}
-	});
+Es creen els textos corresponents a la puntuació i al preu de la millora i després instanciem el globus en la posició 400,100 de la pantalla i li activem la col·lisió amb els contorns de la pantalla i li afegim una mica de rebot, ja que en el phasergame_controller tenim deshabilitada la gravetat i aquest és a l'únic objecte que ens interessa que tingui li afegim gravetat:
 
+        this.globo = this.physics.add.sprite(400, 100, 'globo');
+        this.globo.setCollideWorldBounds(true);
+        this.globo.setBounce(0.2);
+        this.globo.setScale(0.2);
+        // Agrega gravedad al globo
+        this.globo.body.gravity.y = 400;
 
+I li apliquem una velocitat en y al globus en pulsar la tecla space:
+
+        this.input.keyboard.on('keydown-SPACE', function () {
+                this.globo.setVelocityY(-300); // Aplica una fuerza hacia arriba cuando se presiona la barra espaciadora
+        }, this);
+
+Per tal de gestionar el spawn de nuvols, míssils i fitxers es fa mitjançant Esdeveniments, tots tres segueixen la mateixa estructura canviant la respectiva funció, per poder modificar correctament el temps de delayB, el que fem és esborrar l'esdeveniment i crear un de nou amb les mateixes característiques només que amb el delayB modificat:
+
+        this.bombasEvent = this.time.addEvent({
+                delay: this.delayB,
+                callback: this.createMissile,
+                callbackScope: this,
+                loop: true
+        });
+
+En aquest cas les col·lisions les comprovem des del mètode update, tant amb el contorn de la pantalla com amb el mateix globus, i apliquem els punts respectivament i eliminem els objectes col·lidits, l'update també gestiona el temps de partida i el temps que està visible la boira generada pel núvol:
+
+        update(time, delta) {
+        // Mueve los misiles hacia la izquierda
+        this.missiles.getChildren().forEach(function (missile) {
+            missile.x -= 5;
+
+            // Comprueba si hay colisión entre el globo y los misiles
+            if (Phaser.Geom.Intersects.RectangleToRectangle(this.globo.getBounds(), missile.getBounds())) {
+                this.puntuacion -= 20; // Incrementa la puntuación por cada globo guardado
+                this.puntsTotals-=20;
+				if(this.puntuacion<0) {
+                    this.puntuacion=0; 
+                }
+				this.updatePuntuacionText();
+				missile.destroy();
+            }
+
+            // Elimina los misiles que salen de la pantalla
+            if (missile.x < -missile.width) {
+                missile.destroy();
+            }
+        }, this);
+
+		this.fitxers.getChildren().forEach(function (fitxer) {
+
+            // Comprueba si hay colisión entre el globo y los misiles
+            if (Phaser.Geom.Intersects.RectangleToRectangle(this.globo.getBounds(), fitxer.getBounds())) {
+                this.puntuacion += 50; // Incrementa la puntuación por cada globo guardado
+                this.puntsTotals+=50;
+        		this.updatePuntuacionText(); // Actualiza el texto de puntuación
+				fitxer.destroy();
+            }
+
+            // Elimina los misiles que salen de la pantalla
+            if (fitxer.x < -fitxer.width) {
+                fitxer.destroy();
+            }
+        }, this);
+
+        this.nuvols.getChildren().forEach(function (nuvol) {
+
+            // Comprueba si hay colisión entre el globo y los misiles
+            if (Phaser.Geom.Intersects.RectangleToRectangle(this.globo.getBounds(), nuvol.getBounds())) {
+                this.nuvolRect.setVisible(true);
+            }
+            // Elimina los misiles que salen de la pantalla
+            if (nuvol.x < -nuvol.width) {
+                nuvol.destroy();
+            }
+        }, this);
+
+        if (this.nuvolRect.visible) {
+            // Controla la duración del recuadro transparente
+            this.nuvolTimer += delta/1000;
+            if (this.nuvolTimer >= 1) {
+                this.nuvolRect.setVisible(false); // Oculta el recuadro transparente
+                this.nuvolTimer = 0; // Reinicia el temporizador
+            }
+        }
+
+        this.gameTime += delta / 1000; // Divide por 1000 para obtener el tiempo en segundos
+
+        if (this.gameTime >= this.gameDuration) {
+            // Lógica para finalizar la partida
+            this.showGameOverScreen();
+            this.destroyGameObjects();
+        }
+    }
+
+Funcions creades pròpies en tenim 9, **compraMillora**, que el que fa és augmentar el temps de delayB, apuja el preu de millora i resta a la puntuació els punts corresponents. **createMissile** , instància un míssil en la part dreta de la pantalla i en una posició aleatòria en l'eix de les y. **createNuvol** , instància un nuvol en la part dreta de la pantalla i en una posició aleatòria en l'eix de les y.**createFile** , instància un fitxer en la part dreta de la pantalla i en una posició aleatòria en l'eix de les y. **UpdatePuntuacionText** modifica el text de puntuació i **updatePreuText** modifica el text del preu de millora.**ShowMiniScreen** crea una nova escena, en concret crea la pantalla de pausa:
+
+        showMiniScreen() {
+        // Crea una nueva escena para la minipantalla
+                if (!this.scene.isActive('MiniScreen')) {
+                var miniScreenScene = this.scene.add('MiniScreen', MiniScreenScene, true);
+                // Pausa la escena actual
+                this.scene.pause();
+                // Deshabilita el procesamiento de entrada de la escena actual
+                this.input.enabled = false;
+                }
+        }
+
+**DestroyGameObjects** , elimina tots els objectes que tenim per pantalla, en aquest cas només elimina els globus i els míssils. **ShowGameOverScreen** , elimina tot el que tenim per pantalla i mostra informació del joc que s'acaba de jugar, una vegada se surt polsant al botó exit, es guarda la informació de la partida en la taula de puntuacions.
 
 ### Pantalla pausa
+
 
 
 # Conclusions i problemes trobats
