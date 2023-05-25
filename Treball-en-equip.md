@@ -256,7 +256,16 @@ Funcions creades pròpies en tenim 9, **compraMillora**, que el que fa és augme
 
 ### Pantalla pausa
 
+En ambdós jocs per tal de crear la pantalla de pausa hem creat una nova escena de Phaser que s'executa per sobre de l'altre, aquesta s'esborrarà una vegada s'hagi sortit clicant escape. És una escena molt senzilla, només disposa d'un requadre on té una imatge amb la informació del joc corresponent i un botó per tornar al menú principal. L'única funció extra que tenim és closeMiniScreen que és la que es crida quan es polsa escape:
 
+        closeMiniScreen: function () {
+                // Reanuda la escena anterior
+                this.scene.resume('GameScene');
+                // Habilita el procesamiento de entrada de la escena anterior
+                this.scene.get('GameScene').input.enabled = true;
+                // Destruye la escena de la minipantalla
+                this.scene.remove('MiniScreen');    
+        }
 
 # Conclusions i problemes trobats
 
