@@ -108,7 +108,7 @@ Finalment, creem les col·lisions i el botó per si en comptes de comprar la mil
         this.physics.add.collider(this.plataforma, this.bombas, this.handleCollisionB, null, this);
         const button = this.add.sprite(this.cameras.main.centerX , this.cameras.main.height - 200, 'millora');
         button.scaleX = .2;
-	button.scaleY = .2;
+        button.scaleY = .2;
         button.setInteractive();
         button.on('pointerdown', () => {
 			this.compraMillora
