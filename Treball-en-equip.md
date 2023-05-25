@@ -64,7 +64,19 @@ Un altre punt important del css ha sigut definir una font que no hi es dins del 
 
 
 ## Part programació
+
 ### Aterratge afortunat
+
+Al carregar-se el joc el primer que es fa es carregar els diferents assets, una vegada inicia el joc, es busca en el **sessionStorage** el nom del jugador per despres poder guardar-lo en les puntuacions i per mostrar-lo al finalitzar la partida. 
+
+A continuacio es configuran les diferents tecles que fem servir:
+1. La tecla de Esc, per tal d'obrir el menu de pausa li afegim el metode de showMiniScreen:
+
+    	this.input.keyboard.on('keydown-ESC', this.showMiniScreen, this);
+
+2. La tecla B, per poder comprar la millora tot i que també es crea un boto on podem clicar i fan la mateixa funcio:
+
+    	this.input.keyboard.on('keydown-B', this.compraMillora, this);
 
 
 ### Fly dodging
