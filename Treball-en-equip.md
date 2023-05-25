@@ -65,21 +65,50 @@ Un altre punt important del css ha sigut definir una font que no hi es dins del 
 
 ## Part programació
 
+A l'hora de fer els diferents jocs ens hem centrat a evitar tindre tot el codi apilonat en la funció create ni update, per això hem separat el codi en diferents funcions, també per tal que sigui més entenedor.
+
 ### Aterratge afortunat
 
-Al carregar-se el joc el primer que es fa es carregar els diferents assets, una vegada inicia el joc, es busca en el **sessionStorage** el nom del jugador per despres poder guardar-lo en les puntuacions i per mostrar-lo al finalitzar la partida. 
+En carregar-se el joc el primer que es fa és carregar els diferents assets, una vegada inicia el joc, es busca en el **sessionStorage** el nom del jugador per després poder guardar-lo en les puntuacions i per mostrar-lo en finalitzar la partida.
 
-A continuacio es configuran les diferents tecles que fem servir:
-1. La tecla de Esc, per tal d'obrir el menu de pausa li afegim el metode de showMiniScreen:
+A continuació es configuren les diferents tecles que fem servir:
+1. La tecla d'Esc, per tal d'obrir el menú de pausa li afegim el mètode de showMiniScreen:
 
     	this.input.keyboard.on('keydown-ESC', this.showMiniScreen, this);
 
-2. La tecla B, per poder comprar la millora tot i que també es crea un boto on podem clicar i fan la mateixa funcio:
+2. La tecla B, per poder comprar la millora tot i que també es crea un botó on podem clicar i fan la mateixa funció:
+
+        this.input.keyboard.on('keydown-B', this.compraMillora, this);
+
+Es crean els textos corresponents a la puntuacio i al preu de la millora i despres instanciem la plataforma en el centre en eix de les x i en el eix de les y en un punt un terc per sota de la meitat:
+
+        this.plataforma = this.physics.add.sprite(this.cameras.main.centerX, this.cameras.main.centerY + this.cameras.main.centerY / 3, 'plataforma');
+        this.plataforma.setImmovable(true);
+        this.plataforma.setCollideWorldBounds(true);
+        this.plataforma.setInteractive();
+        this.plataforma.setScale(0.5)
+
+### Fly dodging
+
+En carregar-se el joc el primer que es fa és carregar els diferents assets, una vegada inicia el joc, es busca en el **sessionStorage** el nom del jugador per després poder guardar-lo en les puntuacions i per mostrar-lo en finalitzar la partida.
+
+A continuació es configuren les diferents tecles que fem servir:
+1. La tecla d'Esc, per tal d'obrir el menú de pausa li afegim el mètode de showMiniScreen:
+
+    	this.input.keyboard.on('keydown-ESC', this.showMiniScreen, this);
+
+2. La tecla B, per poder comprar la millora tot i que també es crea un botó on podem clicar i fan la mateixa funció:
 
     	this.input.keyboard.on('keydown-B', this.compraMillora, this);
 
+Ja que el joc es juga fent servir l'espai per moure el globus, vam tindre que desactivar el scroll de la pantalla en pressionar la tecla espai de la següent forma:
 
-### Fly dodging
+    window.addEventListener("keydown", function (e) {
+		if (e.code === "Space" && e.target === document.body) {
+			e.preventDefault();
+		}
+	});
+
 
 
 ### Pantalla pausa
