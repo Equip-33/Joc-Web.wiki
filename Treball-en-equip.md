@@ -80,13 +80,54 @@ A continuació es configuren les diferents tecles que fem servir:
 
         this.input.keyboard.on('keydown-B', this.compraMillora, this);
 
-Es crean els textos corresponents a la puntuacio i al preu de la millora i despres instanciem la plataforma en el centre en eix de les x i en el eix de les y en un punt un terc per sota de la meitat:
+Es creen els textos corresponents a la puntuació i al preu de la millora i després instanciem la plataforma en el centre en eix de les x i en l'eix de les i en un punt una tercera part per sota de la meitat:
 
         this.plataforma = this.physics.add.sprite(this.cameras.main.centerX, this.cameras.main.centerY + this.cameras.main.centerY / 3, 'plataforma');
         this.plataforma.setImmovable(true);
         this.plataforma.setCollideWorldBounds(true);
         this.plataforma.setInteractive();
         this.plataforma.setScale(0.5)
+
+I associem el moviment del ratolí a una funció, que en aquesta el que fem és dir-li que la posició x de la plataforma equival a la posició x del ratolí, així que cada vegada que es mogui el ratolí el seguirà només en l'eix de les x:
+
+        this.input.on('pointermove', this.movePlataforma, this);
+
+Per tal de gestionar el spawn de globus i míssils es fa mitjançant Esdeveniments, tots dos segueixen la mateixa estructura canviant la respectiva funció, per poder modificar correctament el temps de delayB, el que fem és esborrar l'esdeveniment i crear un de nou amb les mateixes característiques només que amb el delayB modificat:
+
+        this.bombasEvent = this.time.addEvent({
+                delay: this.delayB,
+                callback: this.createBombas,
+                callbackScope: this,
+                loop: true
+        });
+
+Finalment, creem les col·lisions i el botó per si en comptes de comprar la millora per la tecla B ho pot fer directament amb el botó:
+
+        this.physics.world.setBoundsCollision(true, true, true, false); // Habilita la colisión con los límites del mundo
+        this.physics.add.collider(this.plataforma, this.globus, this.handleCollisionG, null, this);
+        this.physics.add.collider(this.plataforma, this.bombas, this.handleCollisionB, null, this);
+        const button = this.add.sprite(this.cameras.main.centerX , this.cameras.main.height - 200, 'millora');
+        button.scaleX = .2;
+	button.scaleY = .2;
+        button.setInteractive();
+        button.on('pointerdown', () => {
+			this.compraMillora
+        });
+
+Dins la funció update l'únic que fem és comprovar que els objectes no estan fora de pantalla i si estan fora de pantalla els esborrem, també aquest mètode controla el temps que queda per acabar la partida.
+
+Funcions creades pròpies en tenim 11, **compraMillora**, que el que fa és augmentar el temps de delayB, apuja el preu de millora i resta a la puntuació els punts corresponents. **CreateBombas**, instància una bomba en la part superior de la pantalla i en una posició aleatòria en l'eix de les x. **CreateGlobus**, instància un globus en la part superior de la pantalla i en una posició aleatòria en l'eix de les x. **UpdatePuntuacionText **modifica el text de puntuació i **updatePreuText **modifica el text del preu de millora. **HandleCollisionG **i **HandleCollisionB**, controlen la col·lisió de la plataforma amb l'objecte en concret (globus o míssil) i actua en conseqüència eliminant l'objecte col·lidit i apujant o restant punts. **MovePlataforma** modifica la posició de la plataforma. **ShowMiniScreen** crea una nova escena, en concret crea la pantalla de pausa:
+
+        showMiniScreen() {
+        // Crea una nueva escena para la minipantalla
+                if (!this.scene.isActive('MiniScreen')) {
+                var miniScreenScene = this.scene.add('MiniScreen', MiniScreenScene, true);
+                // Pausa la escena actual
+                this.scene.pause();
+                // Deshabilita el procesamiento de entrada de la escena actual
+                this.input.enabled = false;
+                }
+        }
 
 ### Fly dodging
 
