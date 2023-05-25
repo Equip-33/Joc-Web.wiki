@@ -45,6 +45,22 @@ Un cop tot estava finalitzat, en les diferents parts dels objectes els hi vam po
 	}
 
 ### Assets
+Els assets dels jocs s'han fet amb un programa de disseny, en aquest cas s'ha fet servir una eina de disseny vectorial com el InkScape. A excepció del globus, tots els assets han estat dibuixats, això es deu a que la imatge que vam trobar era molt representativa de la idea principal que teníem. 
+A part dels components que es mouen per pantalla, també s'ha dibuixat el fons del mapa i alguns altres elements que no influeixen a la jugabilitat, com el logo de la millora. 
+
+Un cop finalitzats es van incloure en la carpeta del projecte i es van carregar dins del codi corresponent. 
+
+## CSS
+El css ha sigut una part important per poder tenir certa harmonia en totes les pestanyes del joc. S'ha intentat definir un esquema de colors principal per a poder-lo seguir en les diferents pestanyes. També hem acabat tenint moltes classes dins del css ja que s'ha volgut fer una personalització diferent en cada pestanya. Aquest fet també es deu a l'ús del grid, cada classe dins del grid té assignada una posició dins d'aquest. 
+
+A part del grid hem volgut dotar de dinamisme als botons, en aquest cas hem aplicat transformacions quan es passa per sobre i es prem el boto. Tot i això el canvi visual que fa és instantani i no es veu fluid, per a fer-ho només hem hagut de posar la següent línia en el css: `transition: all 0.8s;`. A part també hem jugat amb la paleta de colors quan s'interactua amb aquest
+
+Un altre punt important del css ha sigut definir una font que no hi es dins del sistema. Per a fer-ho hem descarregat la font i l'hem afegit a la carpeta del projecte. Un cop afegida l'hem definit dins del css de la següent manera: 
+
+     @font-face {
+   	    font-family: Valo;
+ 	    src: url(../fonts/Nice\ Sugar.ttf);
+     }
 
 
 ## Part programació
@@ -58,6 +74,12 @@ Un cop tot estava finalitzat, en les diferents parts dels objectes els hi vam po
 
 
 # Conclusions i problemes trobats
+
+## Menu i altres finestres
+
+El menu ha sigut bastant de dur a terme, tot i això vam tenir certes complicacions posant el logo en aquest. Vam intentar posar el fitxer svg com a imatge però aquesta no es mostrava. Una segona alternativa va ser col·locar-ho com a objecte, tot i això tampoc es mostrava. Finalment vam veure que en el fitxer svg no tenia definida una versió ni cap viewBox. Només calia modificar la primera línia, la qual ha acabat sent la següent: `<svg viewBox= "0 0 250 250" xmlns="http://www.w3.org/2000/svg">`
+
+El menú de controls ha quedat molt bé tot i això no s'acaba d'adaptar a la mesura de la pantalla. Al igual que el menú principal, si la pantalla és molt petita aquest no s'acaba d'adaptar a la pantalla de l'usuari. 
 
 # Manual d’usuari
 ## Menu
