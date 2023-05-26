@@ -275,7 +275,7 @@ Tot i que per arribar a aquest punt del treball hem hagut de superar adversitats
 
 ## Menu i altres finestres
 
-El menu ha sigut bastant de dur a terme, tot i això vam tenir certes complicacions posant el logo en aquest. Vam intentar posar el fitxer svg com a imatge però aquesta no es mostrava. Una segona alternativa va ser col·locar-ho com a objecte, tot i això tampoc es mostrava. Finalment vam veure que en el fitxer svg no tenia definida una versió ni cap viewBox. Només calia modificar la primera línia, la qual ha acabat sent la següent: `<svg viewBox= "0 0 250 250" xmlns="http://www.w3.org/2000/svg">`
+El menu ha sigut bastant simple de dur a terme, tot i això vam tenir certes complicacions posant el logo en aquest. Vam intentar posar el fitxer svg com a imatge però aquesta no es mostrava. Una segona alternativa va ser col·locar-ho com a objecte, tot i això tampoc es mostrava. Finalment vam veure que en el fitxer svg no tenia definida una versió ni cap viewBox. Només calia modificar la primera línia, la qual ha acabat sent la següent: `<svg viewBox= "0 0 250 250" xmlns="http://www.w3.org/2000/svg">`
 
 El menú de controls ha quedat molt bé tot i això no s'acaba d'adaptar a la mesura de la pantalla. Al igual que el menú principal, si la pantalla és molt petita aquest no s'acaba d'adaptar a la pantalla de l'usuari. 
 
