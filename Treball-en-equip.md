@@ -269,6 +269,8 @@ En ambdós jocs per tal de crear la pantalla de pausa hem creat una nova escena 
 
 # Conclusions i problemes trobats
 
+Amb la finalització del treball podem afirmar que hem arribat a les expectatives inicials i podem afirmar que tenim un bon nivell de Phaser per poder desenvolupar jocs webs senzills.
+
 ## Menu i altres finestres
 
 El menu ha sigut bastant de dur a terme, tot i això vam tenir certes complicacions posant el logo en aquest. Vam intentar posar el fitxer svg com a imatge però aquesta no es mostrava. Una segona alternativa va ser col·locar-ho com a objecte, tot i això tampoc es mostrava. Finalment vam veure que en el fitxer svg no tenia definida una versió ni cap viewBox. Només calia modificar la primera línia, la qual ha acabat sent la següent: `<svg viewBox= "0 0 250 250" xmlns="http://www.w3.org/2000/svg">`
