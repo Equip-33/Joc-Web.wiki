@@ -283,7 +283,11 @@ En ambdós jocs per tal de crear la pantalla de pausa hem creat una nova escena 
           this.scene.remove('MiniScreen');    
      }
 
-## Menú i altres finestres
+# Conclusions i problemes trobats
+
+Amb la finalització del treball podem afirmar que hem arribat a les expectatives inicials i podem afirmar que tenim un bon nivell de **Phaser** per poder desenvolupar jocs webs senzills.
+
+Tot i que per arribar a aquest punt del treball hem hagut de superar adversitats que no ens havíem plantejat, com pot ser la implementació del **SVG** dins d'**HTML** o poder fer el menú principal correctament.
 
 El menú ha sigut bastant simple de dur a terme, tot i això, vam tenir certes complicacions posant el logo en aquest. Vam intentar posar el fitxer **svg** com a imatge, però aquesta no es mostrava. Una segona alternativa va ser col·locar-ho com a objecte, tot i això, tampoc es mostrava. Finalment, vam veure que en el fitxer **svg** no tenia definida una versió ni cap `viewBox`. Només calia modificar la primera línia, la qual ha acabat sent la següent:
 
@@ -292,12 +296,6 @@ El menú ha sigut bastant simple de dur a terme, tot i això, vam tenir certes c
      </svg>
 
 El menú de controls ha quedat molt bé, tot i això, no s'acaba d'adaptar a la mesura de la pantalla. Com també el menú principal, si la pantalla és molt petita, aquest no s'acaba d'adaptar a la pantalla de l'usuari.
-
-# Conclusions i problemes trobats
-
-Amb la finalització del treball podem afirmar que hem arribat a les expectatives inicials i podem afirmar que tenim un bon nivell de **Phaser** per poder desenvolupar jocs webs senzills.
-
-Tot i que per arribar a aquest punt del treball hem hagut de superar adversitats que no ens havíem plantejat, com pot ser la implementació del **SVG** dins d'**HTML** o poder fer el menú principal correctament.
 
 # Manual d’usuari
 ## Menú
