@@ -45,17 +45,17 @@ Un cop tot estava finalitzat, en les diferents parts dels objectes els hi vam po
 	}
 
 ### Assets
-Els assets dels jocs s'han fet amb un programa de disseny, en aquest cas s'ha fet servir una eina de disseny vectorial com el InkScape. A excepció del globus, tots els assets han estat dibuixats, això es deu a que la imatge que vam trobar era molt representativa de la idea principal que teníem. 
-A part dels components que es mouen per pantalla, també s'ha dibuixat el fons del mapa i alguns altres elements que no influeixen a la jugabilitat, com el logo de la millora. 
+Els assets dels jocs s'han fet amb un programa de disseny, en aquest cas s'ha fet servir una eina de disseny vectorial com l'Inkscape. A excepció del globus, tots els assets han estat dibuixats, això es deu al fet que la imatge que vam trobar era molt representativa de la idea principal que teníem.
+A part dels components que es mouen per pantalla, també s'ha dibuixat el fons del mapa i alguns altres elements que no influeixen a la jugabilitat, com el logo de la millora.
 
-Un cop finalitzats es van incloure en la carpeta del projecte i es van carregar dins del codi corresponent. 
+Un cop finalitzats es van incloure en la carpeta del projecte i es van carregar dins del codi corresponent.
 
 ## CSS
-El css ha sigut una part important per poder tenir certa harmonia en totes les pestanyes del joc. S'ha intentat definir un esquema de colors principal per a poder-lo seguir en les diferents pestanyes. També hem acabat tenint moltes classes dins del css ja que s'ha volgut fer una personalització diferent en cada pestanya. Aquest fet també es deu a l'ús del grid, cada classe dins del grid té assignada una posició dins d'aquest. 
+El CSS ha sigut una part important per poder tenir certa harmonia en totes les pestanyes del joc. S'ha intentat definir un esquema de colors principal per a poder-lo seguir en les diferents pestanyes. També hem acabat tenint moltes classes dins del CSS, ja que s'ha volgut fer una personalització diferent en cada pestanya. Aquest fet també es deu a l'ús del grid, cada classe dins del grid té assignada una posició dins d'aquest.
 
-A part del grid hem volgut dotar de dinamisme als botons, en aquest cas hem aplicat transformacions quan es passa per sobre i es prem el boto. Tot i això el canvi visual que fa és instantani i no es veu fluid, per a fer-ho només hem hagut de posar la següent línia en el css: `transition: all 0.8s;`. A part també hem jugat amb la paleta de colors quan s'interactua amb aquest
+A part del grid hem volgut dotar de dinamisme als botons, en aquest cas hem aplicat transformacions quan es passa per sobre i es prem el botó. Tot i això, el canvi visual que fa és instantani i no es veu fluid, per a fer-ho només hem hagut de posar la següent línia en el CSS: 'transition: all 0.8s;'. A part també hem jugat amb la paleta de colors quan s'interactua amb aquest.
 
-Un altre punt important del css ha sigut definir una font que no hi es dins del sistema. Per a fer-ho hem descarregat la font i l'hem afegit a la carpeta del projecte. Un cop afegida l'hem definit dins del css de la següent manera: 
+Un altre punt important del CSS ha sigut definir una font que no hi és dins del sistema. Per a fer-ho hem descarregat la font i l'hem afegit a la carpeta del projecte. Un cop afegida l'hem definit dins del CSS de la següent manera:
 
      @font-face {
    	    font-family: Valo;
@@ -65,14 +65,14 @@ Un altre punt important del css ha sigut definir una font que no hi es dins del 
 
 ## Part programació
 
-A l'hora de fer els diferents jocs ens hem centrat a evitar tindre tot el codi apilonat en la funció create ni update, per això hem separat el codi en diferents funcions, també per tal que sigui més entenedor.
+A l'hora de fer els diferents jocs ens hem centrat a evitar tenir tot el codi apilonat en la funció `create` i `update`, per això hem separat el codi en diferents funcions, també per tal que sigui més entenedor.
 
 ### Aterratge afortunat
 
-En carregar-se el joc el primer que es fa és carregar els diferents assets, una vegada inicia el joc, es busca en el **sessionStorage** el nom del jugador per després poder guardar-lo en les puntuacions i per mostrar-lo en finalitzar la partida.
+En carregar-se el joc el primer que es fa és carregar els diferents assets, una vegada inicia el joc, es busca en el `sessionStorage` el nom del jugador per després poder guardar-lo en les puntuacions i per mostrar-lo en finalitzar la partida.
 
 A continuació es configuren les diferents tecles que fem servir:
-1. La tecla d'Esc, per tal d'obrir el menú de pausa li afegim el mètode de showMiniScreen:
+1. La tecla d'**ESC**, per tal d'obrir el menú de pausa li afegim el mètode de `showMiniScreen`:
 
     	this.input.keyboard.on('keydown-ESC', this.showMiniScreen, this);
 
@@ -80,43 +80,51 @@ A continuació es configuren les diferents tecles que fem servir:
 
         this.input.keyboard.on('keydown-B', this.compraMillora, this);
 
-Es creen els textos corresponents a la puntuació i al preu de la millora i després instanciem la plataforma en el centre en eix de les x i en l'eix de les i en un punt una tercera part per sota de la meitat:
+Es creen els textos corresponents a la puntuació i al preu de la millora. Després instanciem la plataforma en el centre en eix de les x i en l'eix de les y en un punt una tercera part per sota de la meitat:
 
-        this.plataforma = this.physics.add.sprite(this.cameras.main.centerX, this.cameras.main.centerY + this.cameras.main.centerY / 3, 'plataforma');
-        this.plataforma.setImmovable(true);
-        this.plataforma.setCollideWorldBounds(true);
-        this.plataforma.setInteractive();
-        this.plataforma.setScale(0.5)
+     this.plataforma = this.physics.add.sprite(this.cameras.main.centerX, this.cameras.main.centerY + this.cameras.main.centerY / 3, 'plataforma');
+     this.plataforma.setImmovable(true);
+     this.plataforma.setCollideWorldBounds(true);
+     this.plataforma.setInteractive();
+     this.plataforma.setScale(0.5)
 
 I associem el moviment del ratolí a una funció, que en aquesta el que fem és dir-li que la posició x de la plataforma equival a la posició x del ratolí, així que cada vegada que es mogui el ratolí el seguirà només en l'eix de les x:
 
-        this.input.on('pointermove', this.movePlataforma, this);
+     this.input.on('pointermove', this.movePlataforma, this);
 
-Per tal de gestionar el spawn de globus i míssils es fa mitjançant Esdeveniments, tots dos segueixen la mateixa estructura canviant la respectiva funció, per poder modificar correctament el temps de delayB, el que fem és esborrar l'esdeveniment i crear un de nou amb les mateixes característiques només que amb el delayB modificat:
+Per tal de gestionar el spawn de globus i míssils es fa mitjançant `Esdeveniments`, tots dos segueixen la mateixa estructura canviant la respectiva funció. Per poder modificar correctament el temps de `delayB`, el que fem és esborrar l'esdeveniment i crear un de nou amb les mateixes característiques només que amb el `delayB` modificat:
 
-        this.bombasEvent = this.time.addEvent({
-                delay: this.delayB,
-                callback: this.createBombas,
-                callbackScope: this,
-                loop: true
-        });
+     this.bombasEvent = this.time.addEvent({
+          delay: this.delayB,
+          callback: this.createBombas,
+          callbackScope: this,
+          loop: true
+     });
 
-Finalment, creem les col·lisions i el botó per si en comptes de comprar la millora per la tecla B ho pot fer directament amb el botó:
+Finalment, creem les col·lisions i el botó per si en comptes de comprar la millora per la tecla **B** ho fa directament amb el botó:
 
-        this.physics.world.setBoundsCollision(true, true, true, false); // Habilita la colisión con los límites del mundo
-        this.physics.add.collider(this.plataforma, this.globus, this.handleCollisionG, null, this);
-        this.physics.add.collider(this.plataforma, this.bombas, this.handleCollisionB, null, this);
-        const button = this.add.sprite(this.cameras.main.centerX , this.cameras.main.height - 200, 'millora');
-        button.scaleX = .2;
-        button.scaleY = .2;
-        button.setInteractive();
-        button.on('pointerdown', () => {
-			this.compraMillora
-        });
+     this.physics.world.setBoundsCollision(true, true, true, false); // Habilita la colisión con los límites del mundo
+     this.physics.add.collider(this.plataforma, this.globus, this.handleCollisionG, null, this);
+     this.physics.add.collider(this.plataforma, this.bombas, this.handleCollisionB, null, this);
+     const button = this.add.sprite(this.cameras.main.centerX , this.cameras.main.height - 200, 'millora');
+     button.scaleX = .2;
+     button.scaleY = .2;
+     button.setInteractive();
+     button.on('pointerdown', () => {
+          this.compraMillora
+     });
 
-Dins la funció update l'únic que fem és comprovar que els objectes no estan fora de pantalla i si estan fora de pantalla els esborrem, també aquest mètode controla el temps que queda per acabar la partida.
+Dins la funció `update` l'únic que fem és comprovar que els objectes no estan fora de pantalla i si estan fora de pantalla, els esborrem, també aquest mètode controla el temps que queda per acabar la partida.
 
-Funcions creades pròpies en tenim 11, **compraMillora**, que el que fa és augmentar el temps de delayB, apuja el preu de millora i resta a la puntuació els punts corresponents. **CreateBombas** , instància una bomba en la part superior de la pantalla i en una posició aleatòria en l'eix de les x. **CreateGlobus** , instància un globus en la part superior de la pantalla i en una posició aleatòria en l'eix de les x. **UpdatePuntuacionText** modifica el text de puntuació i **updatePreuText** modifica el text del preu de millora. **HandleCollisionG** i **HandleCollisionB** , controlen la col·lisió de la plataforma amb l'objecte en concret (globus o míssil) i actua en conseqüència eliminant l'objecte col·lidit i apujant o restant punts. **MovePlataforma** modifica la posició de la plataforma. **ShowMiniScreen** crea una nova escena, en concret crea la pantalla de pausa:
+Funcions creades pròpies en tenim 11:
+* **compraMillora**: augmenta el temps de `delayB`, apuja el preu de millora i resta a la puntuació els punts corresponents.
+* **CreateBombas**: instància una bomba en la part superior de la pantalla i en una posició aleatòria en l'eix de les x.
+* **CreateGlobus**: instància un globus en la part superior de la pantalla i en una posició aleatòria en l'eix de les x.
+* **UpdatePuntuacionText**: modifica el text de puntuació.
+* **updatePreuText**: modifica el text del preu de millora.
+* **HandleCollisionG** i **HandleCollisionB**: controlen la col·lisió de la plataforma amb l'objecte en concret (globus o míssil) i actua en conseqüència eliminant l'objecte col·lidit i apujant o restant punts.
+* **MovePlataforma**: modifica la posició de la plataforma.
+* **ShowMiniScreen**: crea una nova escena, en concret crea la pantalla de pausa:
 
         showMiniScreen() {
         // Crea una nueva escena para la minipantalla
@@ -129,7 +137,8 @@ Funcions creades pròpies en tenim 11, **compraMillora**, que el que fa és augm
                 }
         }
 
-**DestroyGameObjects** , elimina tots els objectes que tenim per pantalla, en aquest cas només elimina els globus i els míssils. **ShowGameOverScreen** , elimina tot el que tenim per pantalla i mostra informació del joc que s'acaba de jugar, una vegada se surt polsant al botó exit, es guarda la informació de la partida en la taula de puntuacions.
+* **DestroyGameObjects**: elimina tots els objectes que tenim per pantalla, en aquest cas només elimina els globus i els míssils.
+* **ShowGameOverScreen**: elimina tot el que tenim per pantalla i mostra informació del joc que s'acaba de jugar, una vegada se surt polsant al botó **exit**, es guarda la informació de la partida en la taula de puntuacions.
 
 ### Fly dodging
 
