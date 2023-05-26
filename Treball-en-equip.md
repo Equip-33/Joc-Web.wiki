@@ -126,10 +126,10 @@ Funcions creades pròpies en tenim 11:
 * **MovePlataforma**: modifica la posició de la plataforma.
 * **ShowMiniScreen**: crea una nova escena, en concret crea la pantalla de pausa:
 
-        showMiniScreen() {
-        // Crea una nueva escena para la minipantalla
-                if (!this.scene.isActive('MiniScreen')) {
-                        var miniScreenScene = this.scene.add('MiniScreen', MiniScreenScene, true);
+    	showMiniScreen() {
+    	// Crea una nueva escena para la minipantalla
+    	    	if (!this.scene.isActive('MiniScreen')) {
+    	    	    	var miniScreenScene = this.scene.add('MiniScreen', MiniScreenScene, true);
                         // Pausa la escena actual
                         this.scene.pause();
                         // Deshabilita el procesamiento de entrada de la escena actual
@@ -297,10 +297,10 @@ El menú de controls ha quedat molt bé, tot i això, no s'acaba d'adaptar a la 
 
 Amb la finalització del treball podem afirmar que hem arribat a les expectatives inicials i podem afirmar que tenim un bon nivell de **Phaser** per poder desenvolupar jocs webs senzills.
 
-Tot i que per arribar a aquest punt del treball hem hagut de superar adversitats que no ens havíem plantejat, com pot ser la implementació del SVG dins d'HTML o poder fer el menú principal correctament.
+Tot i que per arribar a aquest punt del treball hem hagut de superar adversitats que no ens havíem plantejat, com pot ser la implementació del **SVG** dins d'**HTML** o poder fer el menú principal correctament.
 
 # Manual d’usuari
-## Menu
+## Menú
 
 | Botons | Funcionalitat |
 | ------ | ------------- |
