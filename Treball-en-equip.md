@@ -129,11 +129,11 @@ Funcions creades pròpies en tenim 11:
         showMiniScreen() {
         // Crea una nueva escena para la minipantalla
                 if (!this.scene.isActive('MiniScreen')) {
-                var miniScreenScene = this.scene.add('MiniScreen', MiniScreenScene, true);
-                // Pausa la escena actual
-                this.scene.pause();
-                // Deshabilita el procesamiento de entrada de la escena actual
-                this.input.enabled = false;
+                        var miniScreenScene = this.scene.add('MiniScreen', MiniScreenScene, true);
+                        // Pausa la escena actual
+                        this.scene.pause();
+                        // Deshabilita el procesamiento de entrada de la escena actual
+                        this.input.enabled = false;
                 }
         }
 
@@ -177,7 +177,7 @@ Per tal de gestionar el spawn de nuvols, míssils i fitxers es fa mitjançant Es
           loop: true
      });
 
-En aquest cas les col·lisions les comprovem des del mètode update, tant amb el contorn de la pantalla com amb el mateix globus, i apliquem els punts respectivament i eliminem els objectes col·lidits, l'update també gestiona el temps de partida i el temps que està visible la boira generada pel núvol:
+En aquest cas les col·lisions les comprovem des del mètode `update`, tant amb el contorn de la pantalla com amb el mateix globus, i apliquem els punts respectivament i eliminem els objectes col·lidits, l'`update` també gestiona el temps de partida i el temps que està visible la boira generada pel núvol:
 
      update(time, delta) {
           // Mueve los misiles hacia la izquierda
@@ -247,45 +247,57 @@ En aquest cas les col·lisions les comprovem des del mètode update, tant amb el
           }
      }
 
-Funcions creades pròpies en tenim 9, **compraMillora**, que el que fa és augmentar el temps de delayB, apuja el preu de millora i resta a la puntuació els punts corresponents. **createMissile** , instància un míssil en la part dreta de la pantalla i en una posició aleatòria en l'eix de les y. **createNuvol** , instància un nuvol en la part dreta de la pantalla i en una posició aleatòria en l'eix de les y.**createFile** , instància un fitxer en la part dreta de la pantalla i en una posició aleatòria en l'eix de les y. **UpdatePuntuacionText** modifica el text de puntuació i **updatePreuText** modifica el text del preu de millora.**ShowMiniScreen** crea una nova escena, en concret crea la pantalla de pausa:
+Funcions creades pròpies en tenim 9:
+* **compraMillora**: augmenta el temps de **delayB**, apuja el preu de millora i resta a la puntuació els punts corresponents.
+* **createMissile**: instància un míssil en la part dreta de la pantalla i en una posició aleatòria en l'eix de les y.
+* **createNuvol**: instància un núvol en la part dreta de la pantalla i en una posició aleatòria en l'eix de les y.
+* **createFile**: instància un fitxer en la part dreta de la pantalla i en una posició aleatòria en l'eix de les y.
+* **UpdatePuntuacionText**: modifica el text de puntuació.
+* **updatePreuText**: modifica el text del preu de millora.
+* **ShowMiniScreen** crea una nova escena, en concret crea la pantalla de pausa:
 
         showMiniScreen() {
-        // Crea una nueva escena para la minipantalla
+                // Crea una nueva escena para la minipantalla
                 if (!this.scene.isActive('MiniScreen')) {
-                var miniScreenScene = this.scene.add('MiniScreen', MiniScreenScene, true);
-                // Pausa la escena actual
-                this.scene.pause();
-                // Deshabilita el procesamiento de entrada de la escena actual
-                this.input.enabled = false;
+                        var miniScreenScene = this.scene.add('MiniScreen', MiniScreenScene, true);
+                        // Pausa la escena actual
+                        this.scene.pause();
+                        // Deshabilita el procesamiento de entrada de la escena actual
+                        this.input.enabled = false;
                 }
         }
 
-**DestroyGameObjects** , elimina tots els objectes que tenim per pantalla, en aquest cas només elimina els globus i els míssils. **ShowGameOverScreen** , elimina tot el que tenim per pantalla i mostra informació del joc que s'acaba de jugar, una vegada se surt polsant al botó exit, es guarda la informació de la partida en la taula de puntuacions.
+* **DestroyGameObjects**: elimina tots els objectes que tenim per pantalla, en aquest cas només elimina els globus i els míssils.
+* **ShowGameOverScreen**: elimina tot el que tenim per pantalla i mostra informació del joc que s'acaba de jugar, una vegada se surt polsant al botó **exit**, es guarda la informació de la partida en la taula de puntuacions.
 
 ### Pantalla pausa
 
-En ambdós jocs per tal de crear la pantalla de pausa hem creat una nova escena de Phaser que s'executa per sobre de l'altre, aquesta s'esborrarà una vegada s'hagi sortit clicant escape. És una escena molt senzilla, només disposa d'un requadre on té una imatge amb la informació del joc corresponent i un botó per tornar al menú principal. L'única funció extra que tenim és closeMiniScreen que és la que es crida quan es polsa escape:
+En ambdós jocs per tal de crear la pantalla de pausa hem creat una nova escena de **Phaser** que s'executa per sobre de l'altre, aquesta s'esborrarà una vegada s'hagi sortit clicant **ESC**. És una escena molt senzilla, només disposa d'un requadre on té una imatge amb la informació del joc corresponent i un botó per tornar al menú principal. L'única funció extra que tenim és `closeMiniScreen` que és la que es crida quan es polsa ESC:
 
-        closeMiniScreen: function () {
-                // Reanuda la escena anterior
-                this.scene.resume('GameScene');
-                // Habilita el procesamiento de entrada de la escena anterior
-                this.scene.get('GameScene').input.enabled = true;
-                // Destruye la escena de la minipantalla
-                this.scene.remove('MiniScreen');    
-        }
+     closeMiniScreen: function () {
+          // Reanuda la escena anterior
+          this.scene.resume('GameScene');
+          // Habilita el procesamiento de entrada de la escena anterior
+          this.scene.get('GameScene').input.enabled = true;
+          // Destruye la escena de la minipantalla
+          this.scene.remove('MiniScreen');    
+     }
+
+## Menú i altres finestres
+
+El menú ha sigut bastant simple de dur a terme, tot i això, vam tenir certes complicacions posant el logo en aquest. Vam intentar posar el fitxer **svg** com a imatge, però aquesta no es mostrava. Una segona alternativa va ser col·locar-ho com a objecte, tot i això, tampoc es mostrava. Finalment, vam veure que en el fitxer **svg** no tenia definida una versió ni cap `viewBox`. Només calia modificar la primera línia, la qual ha acabat sent la següent:
+
+     <svg viewBox= "0 0 250 250" xmlns="http://www.w3.org/2000/svg">
+          ...
+     </svg>
+
+El menú de controls ha quedat molt bé, tot i això, no s'acaba d'adaptar a la mesura de la pantalla. Com també el menú principal, si la pantalla és molt petita, aquest no s'acaba d'adaptar a la pantalla de l'usuari.
 
 # Conclusions i problemes trobats
 
-Amb la finalització del treball podem afirmar que hem arribat a les expectatives inicials i podem afirmar que tenim un bon nivell de Phaser per poder desenvolupar jocs webs senzills.
+Amb la finalització del treball podem afirmar que hem arribat a les expectatives inicials i podem afirmar que tenim un bon nivell de **Phaser** per poder desenvolupar jocs webs senzills.
 
 Tot i que per arribar a aquest punt del treball hem hagut de superar adversitats que no ens havíem plantejat, com pot ser la implementació del SVG dins d'HTML o poder fer el menú principal correctament.
-
-## Menu i altres finestres
-
-El menu ha sigut bastant simple de dur a terme, tot i això vam tenir certes complicacions posant el logo en aquest. Vam intentar posar el fitxer svg com a imatge però aquesta no es mostrava. Una segona alternativa va ser col·locar-ho com a objecte, tot i això tampoc es mostrava. Finalment vam veure que en el fitxer svg no tenia definida una versió ni cap viewBox. Només calia modificar la primera línia, la qual ha acabat sent la següent: `<svg viewBox= "0 0 250 250" xmlns="http://www.w3.org/2000/svg">`
-
-El menú de controls ha quedat molt bé tot i això no s'acaba d'adaptar a la mesura de la pantalla. Al igual que el menú principal, si la pantalla és molt petita aquest no s'acaba d'adaptar a la pantalla de l'usuari. 
 
 # Manual d’usuari
 ## Menu
